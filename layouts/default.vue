@@ -1,7 +1,3 @@
-<script setup lang="ts">
-import { Analytics } from '@vercel/analytics/nuxt'
-</script>
-
 <template>
   <div class="flex flex-col min-h-screen relative">
     <NuxtLoadingIndicator/>
@@ -13,6 +9,5 @@ import { Analytics } from '@vercel/analytics/nuxt'
     
     <AppFooter />
 
-    <Analytics />
   </div>
 </template>
