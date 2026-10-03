@@ -2,7 +2,6 @@
     "welcome": "Hello, World! 🌍",
     "start": "Start",
     "blog": "Blog",
-    "contact": "Contact",
     "cv": {
         "about": "About Me",
         "work_experience": "Work Experience",
@@ -15,5 +14,6 @@
         "note": "To get the latest version of this CV, check:",
         "check_blog": "Check how this CV is created with this blog post",
         "print_download": "Print / Download PDF"
-    }
+    },
+    "contact": "Contact"
 }

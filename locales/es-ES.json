@@ -2,7 +2,6 @@
     "welcome": "¡Hola super Mundo! 🌍",
     "start": "Inicio",
     "blog": "Blog",
-    "contact": "Contacto",
     "cv": {
         "about": "Sobre mí",
         "work_experience": "Experiencia Laboral",
@@ -15,5 +14,6 @@
         "note": "Para obtener la última versión de este CV, consulte:",
         "check_blog": "Puedes ver cómo cree este CV en mi blog",
         "print_download": "Imprimir / Descargar PDF"
-    }
+    },
+    "contact": "Contacto"
 }

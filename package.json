@@ -35,6 +35,7 @@
     "nuxt-disqus": "^1.1.1",
     "nuxt-llms": "^0.1.0",
     "nuxt-og-image": "^5.0.4",
+    "playwright": "^1.63.0",
     "three": "^0.174.0",
     "unstorage": "^1.15.0",
     "wrangler": "^4.2.0"
