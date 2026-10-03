@@ -32,5 +32,44 @@
             "updated": "Actualizado"
         }
     },
-    "contact": "Contacto"
+    "contact": {
+        "title": "Hablemos",
+        "subtitle": "Reserva una llamada, pide un trabajo concreto, o encuéntrame aquí:",
+        "schedule": {
+            "title": "Agenda una llamada",
+            "subtitle": "Elige hueco y dime de qué va — llamada de 30 minutos gratis.",
+            "cta": "Abrir planificador",
+            "meet": "Google Meet instantáneo",
+            "meetDesc": "Sin formularios: entra en una sala en vivo ahora mismo.",
+            "custom": "Proponer una hora",
+            "customDesc": "Mándame tus fechas preferidas y te confirmo por email.",
+            "emailMe": "O escríbeme directamente",
+            "time": "Hora local (Europe/Madrid)",
+            "timezoneNote": "Horas en tu zona horaria",
+            "slotMorning": "Mañana",
+            "slotAfternoon": "Tarde",
+            "slotEvening": "Noche",
+            "confirm": "Solicitar hueco",
+            "requested": "¡Hueco solicitado! Te confirmo por email en breve.",
+            "topic": "¿De qué va?",
+            "name": "Tu nombre",
+            "email": "Tu email",
+            "notes": "¿Algo más que deba saber?"
+        },
+        "serviceRequest": {
+            "title": "Pide un trabajo concreto",
+            "subtitle": "¿Necesitas una web, un servidor MCP, una automatización? Descríbelo y te respondo en 48h.",
+            "type": "¿Qué necesitas?",
+            "budget": "Presupuesto (opcional)",
+            "timeline": "Plazos",
+            "flexible": "Flexible",
+            "weeks": "En unas semanas",
+            "urgent": "Cuanto antes / urgente",
+            "details": "Describe tu proyecto",
+            "detailsPlaceholder": "Ej.: Una web para mi hotel con reservas directas, o un servidor MCP que exponga nuestra API interna…",
+            "submit": "Enviar solicitud",
+            "sent": "¡Solicitud enviada! Respondo en menos de 48 horas.",
+            "estimate": "Duración típica"
+        }
+    }
 }

@@ -32,5 +32,44 @@
             "updated": "Updated"
         }
     },
-    "contact": "Contact"
+    "contact": {
+        "title": "Let's talk",
+        "subtitle": "Book a call, request a specific job, or find me here:",
+        "schedule": {
+            "title": "Schedule a call",
+            "subtitle": "Pick a slot and tell me what it's about — free 30-minute intro call.",
+            "cta": "Open scheduler",
+            "meet": "Instant Google Meet",
+            "meetDesc": "Skip the form: jump into a live room right now.",
+            "custom": "Propose a time",
+            "customDesc": "Send me your preferred dates and I'll confirm by email.",
+            "emailMe": "Or email me directly",
+            "time": "Local time (Europe/Madrid)",
+            "timezoneNote": "Times shown in your timezone",
+            "slotMorning": "Morning",
+            "slotAfternoon": "Afternoon",
+            "slotEvening": "Evening",
+            "confirm": "Request slot",
+            "requested": "Slot requested! I'll confirm by email shortly.",
+            "topic": "What's this about?",
+            "name": "Your name",
+            "email": "Your email",
+            "notes": "Anything else I should know?"
+        },
+        "serviceRequest": {
+            "title": "Request a specific job",
+            "subtitle": "Need a web page, an MCP server, an automation? Describe it and I'll get back within 48h.",
+            "type": "What do you need?",
+            "budget": "Budget (optional)",
+            "timeline": "Timeline",
+            "flexible": "Flexible",
+            "weeks": "Within a few weeks",
+            "urgent": "ASAP / urgent",
+            "details": "Describe your project",
+            "detailsPlaceholder": "e.g. A web page for my hotel with direct bookings, or an MCP server exposing our internal API…",
+            "submit": "Send request",
+            "sent": "Request sent! I'll reply within 48 hours.",
+            "estimate": "Typical duration"
+        }
+    }
 }

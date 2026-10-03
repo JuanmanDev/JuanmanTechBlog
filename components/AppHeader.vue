@@ -1,6 +1,4 @@
 <script setup lang="ts">
-const nuxtApp = useNuxtApp()
-
 const route = useRoute()
 
 const localePath = useLocalePath()
@@ -17,7 +15,7 @@ const links = computed(() => [{
   icon: 'i-heroicons-credit-card',
   active: route.path.startsWith(localePath('/blog')),
 }, {
-  label: t('contact'),
+  label: t('contact.title'),
   to: localePath('/contact'),
   icon: 'i-heroicons-academic-cap',
   active: route.path === localePath('/contact'),
@@ -36,7 +34,8 @@ defineOgImageScreenshot();
 <template>
   <header class="border-b border-neutral-200 dark:border-neutral-800 -mb-px fixed top-0 z-50 lg:!border-transparent bg-neutral-50/75 dark:bg-neutral-950/75 backdrop-blur w-full py-3">
     <div class="mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl flex items-center justify-between gap-3 h-[--header-height]">
-      <NuxtLink :to="localePath('/')" 
+      <NuxtLink
+:to="localePath('/')" 
         class="router-link-active router-link-exact-active flex-shrink-0 font-bold text-xl text-neutral-900 dark:text-white flex items-end gap-1.5"
         aria-label="Juanman Tech 👨🏻‍💻">
         Juanman Tech 👨🏻‍💻 
@@ -53,7 +52,7 @@ defineOgImageScreenshot();
                 : 'text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-200'
             ]"
           >
-            <span v-if="link.icon" :class="link.icon"></span>
+            <span v-if="link.icon" :class="link.icon"/>
             {{ link.label }}
           </NuxtLink>
         </li>
@@ -61,7 +60,7 @@ defineOgImageScreenshot();
 
       <LanguageSwitcher class="ml-4 hidden sm:block" />
       
-      <UPopover overlay class="block sm:hidden" v-model:open="menu">
+      <UPopover v-model:open="menu" overlay class="block sm:hidden">
         <UButton 
           color="neutral" variant="ghost"
           icon="i-heroicons-bars-3" 
@@ -82,7 +81,7 @@ defineOgImageScreenshot();
                     : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800'
                 ]"
               >
-                <span v-if="link.icon" :class="link.icon"></span>
+                <span v-if="link.icon" :class="link.icon"/>
                 {{ link.label }}
               </NuxtLink>
             </nav>
