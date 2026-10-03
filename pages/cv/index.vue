@@ -28,7 +28,7 @@ xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
         <!-- Contact Links -->
         <div class="flex gap-x-1 pt-1 font-mono text-sm opacity-75 print:hidden space-x-2">
           <a
-v-for="profile in cv.basics.profiles" 
+v-for="profile in screenProfiles" 
              :key="profile.network"
              :href="profile.url"
              target="_blank"
@@ -163,6 +163,7 @@ v-if="edu.project.video"
         <template v-for="skillgroup in cv.skills" :key="skillgroup.name">
           <li
             v-for="skill in skillgroup.keywords"
+            :key="skillgroup.name + skill"
             class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-mono bg-primary/80 text-(--ui-primary)-foreground "
             :style="'background-color: ' + skillgroup.color + 20"
           >
@@ -223,6 +224,9 @@ loadCvData(locale.value)
 watch(locale, (newLocale) => {
   loadCvData(newLocale)
 })
+
+// the phone number goes on the printed / PDF version only, not on the public page
+const screenProfiles = computed(() => (cv.value?.basics?.profiles ?? []).filter(p => p.network !== 'Phone'))
 
 const formatDate = (dateString) => {
   if (!dateString) return ''

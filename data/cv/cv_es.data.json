@@ -16,7 +16,7 @@
       "profiles": [
         {
           "network": "LinkedIn",
-          "url": "www.linkedin.com/in/becares",
+          "url": "https://www.linkedin.com/in/jbecares/",
           "icon": "linkedin"
         },
         {
@@ -62,7 +62,7 @@
         ]
       },
       {
-        "name": "ExperiencelT",
+        "name": "ExperienceIT",
         "position": "Ingeniero de Software Frontend",
         "startDate": "2021-10",
         "endDate": "2022-04",
