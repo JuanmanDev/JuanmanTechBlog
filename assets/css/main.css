@@ -1,5 +1,6 @@
 @import "tailwindcss" theme(static);
 @import "@nuxt/ui";
+@import "./generated/icons-fallback.css";
 
 @source "../../content/**/*";
 
