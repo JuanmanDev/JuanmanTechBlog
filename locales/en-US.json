@@ -15,5 +15,22 @@
         "check_blog": "Check how this CV is created with this blog post",
         "print_download": "Print / Download PDF"
     },
+    "home": {
+        "projects": {
+            "visit": "Visit",
+            "source": "Source"
+        },
+        "live": {
+            "title": "Live sites",
+            "subtitle": "Screenshots captured from the running sites, refreshed automatically."
+        },
+        "github": {
+            "title": "Latest from GitHub",
+            "subtitle": "Live from the GitHub API — what I've been shipping lately.",
+            "viewAll": "View all repositories",
+            "stars": "stars",
+            "updated": "Updated"
+        }
+    },
     "contact": "Contact"
 }

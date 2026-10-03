@@ -15,5 +15,22 @@
         "check_blog": "Puedes ver cómo cree este CV en mi blog",
         "print_download": "Imprimir / Descargar PDF"
     },
+    "home": {
+        "projects": {
+            "visit": "Visitar",
+            "source": "Código"
+        },
+        "live": {
+            "title": "Webs en vivo",
+            "subtitle": "Capturas tomadas de las webs en funcionamiento, actualizadas automáticamente."
+        },
+        "github": {
+            "title": "Último en GitHub",
+            "subtitle": "En vivo desde la API de GitHub — lo que he estado publicando últimamente.",
+            "viewAll": "Ver todos los repositorios",
+            "stars": "estrellas",
+            "updated": "Actualizado"
+        }
+    },
     "contact": "Contacto"
 }
