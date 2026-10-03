@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Bus Salamanca: the web app's own favicon bus, on the app's sky tile -->
+  <rect width="24" height="24" rx="5" fill="#0284c7"/>
+  <g transform="translate(2.4 2.2) scale(0.8)" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 16v-8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8"/>
+    <path d="M4 12h16"/>
+    <circle cx="7" cy="18" r="2"/>
+    <circle cx="17" cy="18" r="2"/>
+    <path d="M9 18h6"/>
+  </g>
+</svg>

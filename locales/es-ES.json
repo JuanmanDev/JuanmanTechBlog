@@ -16,13 +16,57 @@
         "print_download": "Imprimir / Descargar PDF"
     },
     "home": {
+        "hero": {
+            "title": "Hola, soy Juanma",
+            "subtitle": "Construyo experiencias web rápidas y deliciosas, servidores MCP y automatizaciones que conectan el mundo real con la IA.",
+            "available": "Disponible para nuevos proyectos",
+            "scheduleCall": "Agenda una llamada",
+            "requestService": "Pide un trabajo",
+            "viewWork": "Ver mi trabajo"
+        },
         "projects": {
+            "title": "Trabajo",
+            "subtitle": "Desliza por los proyectos seleccionados. Cada punto sabe dónde pertenece.",
             "visit": "Visitar",
-            "source": "Código"
+            "source": "Código",
+            "live": "En vivo",
+            "scrollHint": "Desliza para transformar",
+            "metrics": "Destacados",
+            "latestOnGithub": "Último en GitHub",
+            "liveSite": "Web en producción",
+            "openSource": "Código abierto",
+            "newTab": "(se abre en una pestaña nueva)",
+            "openPage": "Abrir {page}",
+            "whatYouCanDo": "Qué puedes hacer con él",
+            "builtWith": "Hecho con",
+            "runsOn": "Dónde se ejecuta",
+            "fromBlog": "En el blog",
+            "position": "Proyecto {n} de {m}",
+            "repo": "Código en GitHub",
+            "slides": {
+                "overview": "Resumen",
+                "details": "Destacados y tecnología",
+                "live": "Captura en vivo",
+                "code": "Código",
+                "stack": "Tecnología e infraestructura",
+                "related": "Relacionado"
+            }
+        },
+        "carousel": {
+            "label": "{title}: detalles",
+            "slideOf": "{n} de {m}",
+            "goTo": "Ir a la diapositiva {n}: {name}",
+            "choose": "Elige una diapositiva",
+            "prev": "Diapositiva anterior",
+            "next": "Diapositiva siguiente"
         },
         "live": {
             "title": "Webs en vivo",
             "subtitle": "Capturas tomadas de las webs en funcionamiento, actualizadas automáticamente."
+        },
+        "end": {
+            "title": "¿Tienes un proyecto en mente?",
+            "subtitle": "Reserva una llamada o describe el trabajo y te responderé con los siguientes pasos."
         },
         "github": {
             "title": "Último en GitHub",
@@ -30,6 +74,20 @@
             "viewAll": "Ver todos los repositorios",
             "stars": "estrellas",
             "updated": "Actualizado"
+        },
+        "blog": {
+            "title": "Último del blog",
+            "readMore": "Leer más",
+            "subtitle": "Notas del taller: domótica, self-hosting, Nuxt y la historia detrás de mis proyectos.",
+            "carouselLabel": "Últimos artículos del blog",
+            "prev": "Artículos anteriores",
+            "next": "Más artículos",
+            "position": "{from}–{to} de {total}"
+        },
+        "services": {
+            "title": "Qué puedo construir para ti",
+            "subtitle": "Elige un punto de partida — el resto lo damos forma juntos.",
+            "cta": "Pedir esto"
         },
         "chat": {
             "title": "Pregúntale a mi web lo que quieras",

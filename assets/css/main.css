@@ -45,6 +45,12 @@ html {
   @apply antialiased;
 }
 
+/* display face for headlines (loaded by @nuxt/fonts) */
+.font-display {
+  font-family: 'Unbounded', ui-sans-serif, system-ui, sans-serif;
+  font-optical-sizing: auto;
+}
+
 body {
   font-family: 'Arial', sans-serif;
   background-color: #f5f5f5;

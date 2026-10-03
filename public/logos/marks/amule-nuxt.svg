@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 80 352 380">
+  <!-- aMule Nuxt mark (public/favicon.svg of JuanmanDev/amule-nuxt) without the tile -->
+  <defs>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4ef0a8"/>
+      <stop offset="1" stop-color="#00c46f"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#0f8f5c" stroke-width="22" stroke-linecap="round" fill="none">
+    <path d="M128 148 L256 236"/>
+    <path d="M384 148 L256 236"/>
+    <path d="M128 148 L384 148"/>
+  </g>
+  <g fill="#00dc82">
+    <circle cx="128" cy="148" r="38"/>
+    <circle cx="384" cy="148" r="38"/>
+  </g>
+  <path d="M256 210 v150 M186 296 l70 72 l70 -72" stroke="url(#green)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M150 420 h212" stroke="#94a3b8" stroke-width="30" stroke-linecap="round"/>
+</svg>
