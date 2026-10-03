@@ -30,6 +30,18 @@
             "viewAll": "Ver todos los repositorios",
             "stars": "estrellas",
             "updated": "Actualizado"
+        },
+        "chat": {
+            "title": "Pregúntale a mi web lo que quieras",
+            "subtitle": "Asistente IA local — busca en el contenido de esta web para responder. Nada sale de tu navegador.",
+            "placeholder": "Pregunta sobre proyectos, servicios, posts…",
+            "send": "Enviar",
+            "thinking": "Buscando en la web…",
+            "greeting": "¡Hola! Soy el asistente de la web de Juanma. Pregúntame por sus proyectos, servicios, posts del blog o cómo contactar.",
+            "examples": "Prueba:",
+            "disclaimer": "Se ejecuta 100% en tu navegador contra un índice de búsqueda local.",
+            "open": "Preguntar",
+            "clear": "Limpiar chat"
         }
     },
     "contact": {
@@ -71,5 +83,10 @@
             "sent": "¡Solicitud enviada! Respondo en menos de 48 horas.",
             "estimate": "Duración típica"
         }
+    },
+    "mcp": {
+        "badge": "WebMCP",
+        "title": "Esta web habla MCP",
+        "subtitle": "Conecta esta página como herramienta a cualquier agente o cliente compatible con MCP."
     }
 }

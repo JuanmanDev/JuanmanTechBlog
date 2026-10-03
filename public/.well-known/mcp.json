@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "juanman-tech": {
+      "type": "http",
+      "url": "https://juanman.tech/api/mcp"
+    }
+  }
+}

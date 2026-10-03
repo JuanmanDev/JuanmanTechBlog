@@ -30,6 +30,18 @@
             "viewAll": "View all repositories",
             "stars": "stars",
             "updated": "Updated"
+        },
+        "chat": {
+            "title": "Ask my site anything",
+            "subtitle": "Local AI assistant — it searches this site's content to answer. No data leaves your browser session.",
+            "placeholder": "Ask about projects, services, blog posts…",
+            "send": "Send",
+            "thinking": "Searching the site…",
+            "greeting": "Hi! I'm Juanma's site assistant. Ask me about my projects, services, blog posts or how to get in touch.",
+            "examples": "Try:",
+            "disclaimer": "Runs fully in your browser against a local search index.",
+            "open": "Ask",
+            "clear": "Clear chat"
         }
     },
     "contact": {
@@ -71,5 +83,10 @@
             "sent": "Request sent! I'll reply within 48 hours.",
             "estimate": "Typical duration"
         }
+    },
+    "mcp": {
+        "badge": "WebMCP",
+        "title": "This site speaks MCP",
+        "subtitle": "Connect this page as a tool to any MCP-capable agent or client."
     }
 }
