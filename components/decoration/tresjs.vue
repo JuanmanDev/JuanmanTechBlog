@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { TresCanvas, dispose } from '@tresjs/core';
-import { 
-  Shape, ExtrudeGeometry, Mesh, MeshStandardMaterial, DoubleSide,
+import { TresCanvas } from '@tresjs/core';
+import {
+  Shape, ExtrudeGeometry, Mesh, MeshStandardMaterial, DoubleSide, PerspectiveCamera,
  } from 'three';
 
-import { shallowRef, watch, ref } from 'vue';
+import { shallowRef, watch, ref, onMounted, onBeforeUnmount } from 'vue';
 import { OrbitControls } from '@tresjs/cientos';
 import gsap from 'gsap';
 
@@ -20,11 +20,11 @@ function isWebGLAvailable() {
       window.WebGLRenderingContext &&
       (c.getContext('webgl') || c.getContext('experimental-webgl'))
     );
-  } catch (e) {
+  } catch {
     return false;
   }
 }
-const webGL = isWebGLAvailable();
+const webGL = ref(false)
 
 const heptagon = shallowRef();
 const isLoading = ref(true);
@@ -34,7 +34,6 @@ const heptagonShape = new Shape();
 const sides = 7;
 const radius = 1;
 
-// Calculate points first
 const points = [];
 for (let i = 0; i < sides; i++) {
   const theta = (i / sides) * Math.PI * 2;
@@ -43,48 +42,44 @@ for (let i = 0; i < sides; i++) {
   points.push({ x, y });
 }
 
-// Create rounded corners
 for (let i = 0; i < points.length; i++) {
-  const current = points[i];
-  const next = points[(i + 1) % points.length];
-  
+  const current = points[i]!;
+  const next = points[(i + 1) % points.length!];
+
   if (i === 0) {
     heptagonShape.moveTo(current.x, current.y);
   }
-  
+
   heptagonShape.lineTo(next.x, next.y);
 }
 
-// Define extrusion settings
+// Single shared geometry (was rebuilt per mount before)
 const extrudeSettings = {
   depth: 0.001,
   bevelEnabled: true,
   bevelThickness: 0.05,
   bevelSize: 0.3,
-  bevelSegments: 3,
+  bevelSegments: 2,
   curveSegments: 1,
 };
 
 const heptagonGeometry = new ExtrudeGeometry(heptagonShape, extrudeSettings);
 
-// Create two materials: one for the border and one for the faces
-const borderMaterial = new MeshStandardMaterial({ 
-  color: 0xff0000, // red
+const borderMaterial = new MeshStandardMaterial({
+  color: 0xff0000,
   metalness: 0.5,
   roughness: 0.5,
-  fog: true,
-  transparent: true,  // Enable transparency
-  opacity: 0.1        // Set opacity level (0 = fully transparent, 1 = fully opaque)
+  transparent: true,
+  opacity: 0.1
 });
 
-const faceMaterial = new MeshStandardMaterial({ 
+const faceMaterial = new MeshStandardMaterial({
   color: 0xffffff,
   transparent: true,
   opacity: 0.7,
   side: DoubleSide
 });
 
-// Use an array of materials
 const heptagonMesh = new Mesh(heptagonGeometry, [borderMaterial, faceMaterial]);
 
 watch(heptagon, () => {
@@ -96,7 +91,6 @@ watch(heptagon, () => {
     ease: 'power1.inOut',
   });
 
-  // Fade out loading screen
   gsap.to(isLoading, {
     value: false,
     duration: 1,
@@ -104,20 +98,16 @@ watch(heptagon, () => {
   });
 });
 
-// Watch for spinning prop changes
 watch(() => props.isSpinning, (newValue) => {
   if (newValue && heptagonMesh) {
-    // Kill any existing animations
     gsap.killTweensOf(heptagonMesh.rotation);
     gsap.killTweensOf(heptagonMesh.scale);
-    
-    // Fast rotation and scale down animation
+
     gsap.to(heptagonMesh.rotation, {
-      z: heptagonMesh.rotation.z + Math.PI * 4, // 2 full rotations (720 degrees)
+      z: heptagonMesh.rotation.z + Math.PI * 4,
       duration: 0.5,
       ease: 'power2.inOut',
       onComplete: () => {
-        // Resume normal rotation after the fast spin
         gsap.to(heptagonMesh.rotation, {
           z: Math.PI,
           duration: 10,
@@ -127,7 +117,7 @@ watch(() => props.isSpinning, (newValue) => {
         });
       }
     });
-    
+
     gsap.to(heptagonMesh.scale, {
       x: 0.6,
       y: 0.6,
@@ -140,21 +130,34 @@ watch(() => props.isSpinning, (newValue) => {
   }
 });
 
-onUnmounted(() => {
-  dispose(heptagonMesh)
-})
+onMounted(() => {
+  webGL.value = isWebGLAvailable();
+});
+
+onBeforeUnmount(() => {
+  // dispose geometry + materials directly (tresjs `dispose()` helper is
+  // incompatible with this three.js version's Object3D API)
+  heptagonGeometry.dispose()
+  borderMaterial.dispose()
+  faceMaterial.dispose()
+});
+
+// real camera instance (TresJS expects a THREE.Camera in the `camera` prop;
+// plain option objects trigger an internal removeFromParent crash)
+const camera = new PerspectiveCamera(45, 1, 0.1, 1000)
+camera.position.set(0, 0, 3)
+camera.lookAt(0, 0, 0)
 </script>
 
 <template>
-  <TresCanvas v-if="webGL" class="opacity-simple-animation" :class="{ 'opacity-simple-animation-100': !isLoading, 'opacity-simple-animation-0': isLoading }" >
-    <TresPerspectiveCamera
-      ref="cam"
-      :position="[0, 0, 3]"
-      :fov="45"
-      :near="0.1"
-      :far="1000"
-      :look-at="[0, 0, 0]"
-    />
+  <TresCanvas
+    v-if="webGL"
+    class="opacity-simple-animation"
+    :class="{ 'opacity-simple-animation-100': !isLoading, 'opacity-simple-animation-0': isLoading }"
+    :dpr="[1, 1.5]"
+    render-mode="on-demand"
+    :camera="camera"
+  >
     <OrbitControls />
     <primitive ref="heptagon" :object="heptagonMesh" :position="[0, 0, 0]" />
     <TresGridHelper :args="[30, 30, 0x444444, 'teal']" :position="[0, -2, 0]" />
