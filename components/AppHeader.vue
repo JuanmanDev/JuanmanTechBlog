@@ -10,6 +10,11 @@ const links = computed(() => [{
   icon: 'i-heroicons-cube-transparent',
   active: route.path === localePath('/'),
 }, {
+  label: t('city.nav'),
+  to: localePath('/city'),
+  icon: 'i-heroicons-building-office-2',
+  active: route.path === localePath('/city'),
+}, {
   label: t('blog'),
   to: localePath('/blog'),
   icon: 'i-heroicons-credit-card',

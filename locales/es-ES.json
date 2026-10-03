@@ -88,5 +88,10 @@
         "badge": "WebMCP",
         "title": "Esta web habla MCP",
         "subtitle": "Conecta esta página como herramienta a cualquier agente o cliente compatible con MCP."
+    },
+    "city": {
+        "nav": "Ciudad",
+        "title": "Ciudad de proyectos",
+        "subtitle": "Haz zoom, arrastra para moverte y haz clic en un edificio para ver el proyecto."
     }
 }
