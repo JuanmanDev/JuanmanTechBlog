@@ -50,7 +50,8 @@ async function appendJson(record: object) {
 
 async function storeInDb(record: RequestPayload) {
   try {
-    const { Database } = await import('better-sqlite3')
+    // better-sqlite3 is CommonJS: the class is the default export
+    const { default: Database } = await import('better-sqlite3')
     const db = new Database(path.join(dataDir, 'requests.db'))
     db.exec(`CREATE TABLE IF NOT EXISTS requests (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -131,13 +132,14 @@ export default defineEventHandler(async (event) => {
   }
 
   // Persist (db preferred, json fallback)
-  const stored = await storeInDb(record)
+  let stored: 'db' | 'json' | false = (await storeInDb(record)) ? 'db' : false
   if (!stored) {
     try {
       await appendJson(record)
+      stored = 'json'
     }
     catch {
-      // Still succeed if a webhook is configured; persistence is best-effort
+      // read-only filesystems (serverless hosts): the webhook below is the only channel
     }
   }
 
@@ -152,6 +154,12 @@ export default defineEventHandler(async (event) => {
     catch { /* non-fatal */ }
   }
 
+  // never report success for a request that went nowhere: the form then offers email instead
+  if (!stored && !notified) {
+    console.error('[requests] could not store or forward a request', { kind: record.kind })
+    throw createError({ statusCode: 503, statusMessage: 'Your request could not be saved right now. Please send it by email.' })
+  }
+
   setResponseStatus(event, 201)
-  return { ok: true, stored: stored || 'json', notified }
+  return { ok: true, stored, notified }
 })

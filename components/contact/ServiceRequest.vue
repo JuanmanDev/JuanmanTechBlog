@@ -3,7 +3,7 @@
  * Service request form: pick a service type (web app, MCP server,
  * automation...), set budget/timeline and describe the job.
  */
-import { services } from '~/data/projects'
+import { services, siteConfig } from '~/data/projects'
 
 const { locale, t } = useI18n()
 const loc = computed(() => (locale.value === 'es' ? 'es' : 'en'))
@@ -65,7 +65,7 @@ const mailtoLink = computed(() => {
   const body = encodeURIComponent(
     `Hi Juanma,\n\nService: ${svc?.title?.en}\nBudget: ${budget.value || 'n/a'}\nTimeline: ${timeline.value}\n\n${details.value}\n\n—\n${name.value} (${email.value})`,
   )
-  return `mailto:JuanmaDeveloper+contactjuanmantech@outlook.com?subject=${subject}&body=${body}`
+  return `mailto:${siteConfig.email}?subject=${subject}&body=${body}`
 })
 </script>
 
