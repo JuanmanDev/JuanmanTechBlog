@@ -130,14 +130,14 @@ export const projects: Project[] = [
   },
   {
     id: 'db-secure-authenticator-web',
-    title: 'DB Secure Authenticator',
+    title: 'Secure Authenticator',
     subtitle: {
       en: 'Web-based banking-grade authenticator',
       es: 'Autenticador web nivel banca',
     },
     description: {
-      en: 'Web-based banking authenticator: single-use activation codes, PIN-sealed TOTP vault, CRONTO transaction verification and challenge/response flows. Built with Nuxt 4.',
-      es: 'Autenticador bancario web: códigos de activación de un solo uso, bóveda TOTP sellada con PIN, verificación de transacciones CRONTO y flujos challenge/response. Construido con Nuxt 4.',
+      en: 'Web-based banking authenticator: single-use activation codes, PIN-sealed TOTP vault, CRONTO transaction verification and challenge/response flows. Built with Nuxt 4. An educational project, not affiliated with any bank.',
+      es: 'Autenticador bancario web: códigos de activación de un solo uso, bóveda TOTP sellada con PIN, verificación de transacciones CRONTO y flujos challenge/response. Construido con Nuxt 4. Proyecto educativo, sin relación con ningún banco.',
     },
     path: 'https://github.com/JuanmanDev/db-secure-authenticator-web',
     repo: 'https://github.com/JuanmanDev/db-secure-authenticator-web',
