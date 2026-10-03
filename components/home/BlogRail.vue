@@ -16,6 +16,7 @@ interface BlogPost {
   title: string
   image?: string
   short?: string
+  created?: string | Date
   updated?: string
   meta?: Record<string, unknown>
 }
@@ -47,8 +48,7 @@ const MONTHS = {
   es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'],
 }
 function postDate(p: BlogPost) {
-  // `created` is free frontmatter (lives in meta); `updated` is a column
-  const raw = p.meta?.created ?? p.updated
+  const raw = p.created ?? p.meta?.created ?? p.updated
   const s = raw instanceof Date ? raw.toISOString() : typeof raw === 'string' ? raw : ''
   const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/)
   if (!m) return null

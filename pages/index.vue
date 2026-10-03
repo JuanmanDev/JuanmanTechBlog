@@ -47,7 +47,7 @@ const triggerSpin = (event: Event, url?: string, isExternal = false) => {
 // latest posts of the current language (`created` is free frontmatter, so it lives in `meta`)
 const { data: latestPosts } = await useAsyncData(`home-blog-${locale.value}`,
   () => queryCollection('content')
-    .select('path', 'title', 'image', 'short', 'updated', 'meta')
+    .select('path', 'title', 'image', 'short', 'created', 'updated')
     .where('path', 'LIKE', localePath(`/blog/`) + '%')
     .order('updated', 'DESC')
     .limit(8)
