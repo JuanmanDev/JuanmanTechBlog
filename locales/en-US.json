@@ -153,5 +153,10 @@
         "nav": "City",
         "title": "Project city",
         "subtitle": "Zoom, drag to move and click a building to see its project."
+    },
+    "footer": {
+        "nav": "Footer",
+        "builtWith": "Built with Nuxt",
+        "source": "Source code"
     }
 }

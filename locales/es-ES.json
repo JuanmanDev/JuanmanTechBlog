@@ -153,5 +153,10 @@
         "nav": "Ciudad",
         "title": "Ciudad de proyectos",
         "subtitle": "Haz zoom, arrastra para moverte y haz clic en un edificio para ver el proyecto."
+    },
+    "footer": {
+        "nav": "Pie de página",
+        "builtWith": "Hecho con Nuxt",
+        "source": "Código fuente"
     }
 }
