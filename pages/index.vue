@@ -186,7 +186,7 @@ defineOgImageScreenshot({
       @open="triggerSpin"
     />
 
-    <!-- WORK: on desktop a pinned horizontal runway; the particles build each project's logo -->
+    <!-- WORK: one chapter per project; the particles build its logo beside a horizontal scroller of details -->
     <section id="work" class="relative">
       <ProjectRunway />
     </section>
