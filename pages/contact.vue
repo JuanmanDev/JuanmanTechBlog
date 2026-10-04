@@ -25,7 +25,7 @@ provide('scrollToRequest', scrollToRequest)
 </script>
 
 <template>
-  <div class="relative w-full h-full min-h-dvh -mb-36">
+  <div class="relative w-full h-full min-h-dvh">
     <DecorationMessages class="absolute -z-10 min-h-80 max-h-screen max-w-screen h-full w-full" />
     <div class="pt-[10vh] invisible" />
     <div class="mx-[10vw]">
