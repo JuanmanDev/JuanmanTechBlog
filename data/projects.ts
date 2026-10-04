@@ -81,7 +81,6 @@ export const projects: Project[] = [
     },
     path: 'https://github.com/JuanmanDev/orca-web',
     repo: 'https://github.com/JuanmanDev/orca-web',
-    image: '/image/projects/orca-web.png',
     tags: ['Nuxt 4', 'Nuxt UI', 'E2EE', 'Docker', 'Agents'],
     year: 2026,
     highlight: true,
