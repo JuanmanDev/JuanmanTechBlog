@@ -5,32 +5,11 @@
 @source "../../content/**/*";
 
 :root {
-  --primary-50: 239 246 255;
-  --primary-100: 219 234 254;
-  --primary-200: 191 219 254;
-  --primary-300: 147 197 253;
-  --primary-400: 96 165 250;
-  --primary-500: 59 130 246;
-  --primary-600: 37 99 235;
-  --primary-700: 29 78 216;
-  --primary-800: 30 64 175;
-  --primary-900: 30 58 138;
-  /* --ui-color-neutral-900: #021814;
-  /* --ui-color-neutral-950 */
-  /* --ui-bg: var(--color-white);
-  --ui-bg-inverted: var(--ui-color-black); */
-}
-
-
-:root {
   --ui-primary: black;
 }
 
 .dark {
   --ui-primary: white;
-}
-
-.dark {
   color-scheme: dark;
 }
 
@@ -52,22 +31,9 @@ html {
 }
 
 body {
-  font-family: 'Arial', sans-serif;
-  background-color: #f5f5f5;
+  /* the platform UI face: crisp at every size, no download */
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   @apply bg-gray-50 dark:bg-gray-950;
-}
-
-n-header, n-footer {
-  background-color: #333;
-  color: #fff;
-}
-
-n-navbar-item {
-  color: #fff;
-}
-
-n-navbar-item:hover {
-  color: #ddd;
 }
 
 iframe {
