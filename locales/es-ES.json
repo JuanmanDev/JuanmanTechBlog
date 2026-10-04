@@ -2,7 +2,9 @@
     "welcome": "¡Hola super Mundo! 🌍",
     "start": "Inicio",
     "blog": "Blog",
+    "menu": "Menú",
     "cv": {
+        "nav": "CV",
         "about": "Sobre mí",
         "work_experience": "Experiencia Laboral",
         "education": "Educación",

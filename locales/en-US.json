@@ -2,7 +2,9 @@
     "welcome": "Hello, World! 🌍",
     "start": "Start",
     "blog": "Blog",
+    "menu": "Menu",
     "cv": {
+        "nav": "CV",
         "about": "About Me",
         "work_experience": "Work Experience",
         "education": "Education",
