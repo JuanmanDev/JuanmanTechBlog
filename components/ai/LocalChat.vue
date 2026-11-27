@@ -91,9 +91,9 @@ function detectIntent(q: string): { reply?: string, actions?: ChatMessage['actio
   if (callRe.test(query) && !/mcp/.test(query)) {
     return {
       reply: es
-        ? 'Perfecto — puedes reservar una llamada gratuita de 30 minutos directamente desde la página de contacto. También puedo crear una sala de Google Meet al instante.'
-        : 'Sure — you can book a free 30-minute call right from the contact page. I can also spawn an instant Google Meet room.',
-      actions: [{ label: es ? 'Agendar llamada' : 'Schedule a call', event: 'schedule-call' }],
+        ? 'Escríbeme directamente por email (JuanmaDeveloper+contactjuanmantech@outlook.com) o por LinkedIn desde la página de contacto y cuadramos.'
+        : 'Reach out directly by email (JuanmaDeveloper+contactjuanmantech@outlook.com) or on LinkedIn from the contact page and we will coordinate.',
+      actions: [{ label: es ? 'Ir a contacto' : 'Go to contact', event: 'schedule-call' }],
     }
   }
   if (mcpRe.test(query)) {
@@ -117,8 +117,8 @@ function detectIntent(q: string): { reply?: string, actions?: ChatMessage['actio
   if (contactRe.test(query)) {
     return {
       reply: es
-        ? 'Puedes escribirme por email (JuanmaDeveloper+contactjuanmantech@outlook.com), LinkedIn, o usar el formulario de contacto. Respondo en menos de 48h.'
-        : 'You can email me (JuanmaDeveloper+contactjuanmantech@outlook.com), ping me on LinkedIn, or use the contact form. I reply within 48h.',
+        ? 'Puedes escribirme directamente por email (JuanmaDeveloper+contactjuanmantech@outlook.com) o por LinkedIn.'
+        : 'You can reach out directly by email (JuanmaDeveloper+contactjuanmantech@outlook.com) or on LinkedIn.',
       actions: [{ label: es ? 'Ir a contacto' : 'Go to contact', event: 'schedule-call' }],
     }
   }

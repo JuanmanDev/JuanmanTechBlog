@@ -68,7 +68,7 @@
         },
         "end": {
             "title": "¿Tienes un proyecto en mente?",
-            "subtitle": "Reserva una llamada o describe el trabajo y te responderé con los siguientes pasos."
+            "subtitle": "Escríbeme por email o por LinkedIn y te responderé con los siguientes pasos."
         },
         "github": {
             "title": "Último en GitHub",
@@ -89,7 +89,7 @@
         "services": {
             "title": "Qué puedo construir para ti",
             "subtitle": "Elige un punto de partida — el resto lo damos forma juntos.",
-            "cta": "Pedir esto"
+            "cta": "Contactar"
         },
         "chat": {
             "title": "Pregúntale a mi web lo que quieras",
@@ -106,7 +106,12 @@
     },
     "contact": {
         "title": "Hablemos",
-        "subtitle": "Reserva una llamada, pide un trabajo concreto, o encuéntrame aquí:",
+        "subtitle": "Escríbeme directamente por email o LinkedIn.",
+        "cta": "Contactar",
+        "emailDesc": "Envíame un mensaje directo a mi correo.",
+        "linkedinDesc": "Conecta o escríbeme por LinkedIn.",
+        "copyEmail": "Copiar email",
+        "copied": "Copiado",
         "schedule": {
             "title": "Agenda una llamada",
             "subtitle": "Elige hueco y dime de qué va — llamada de 30 minutos gratis.",

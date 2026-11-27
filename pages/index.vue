@@ -153,19 +153,10 @@ defineOgImageScreenshot({
         <div class="mt-9 flex flex-wrap gap-x-3 gap-y-3">
           <UButton
             size="xl"
-            trailing-icon="i-heroicons-calendar-days"
+            trailing-icon="i-heroicons-envelope"
             :to="localePath('/contact')"
           >
-            {{ $t('home.hero.scheduleCall') }}
-          </UButton>
-          <UButton
-            size="xl"
-            color="neutral"
-            variant="outline"
-            icon="i-heroicons-wrench-screwdriver"
-            :to="localePath('/contact') + '#request'"
-          >
-            {{ $t('home.hero.requestService') }}
+            {{ $t('contact.cta') }}
           </UButton>
           <a
             href="#work"
@@ -277,7 +268,7 @@ defineOgImageScreenshot({
                 variant="outline"
                 color="neutral"
                 class="mt-2 self-start"
-                :to="localePath('/contact') + '#request'"
+                :to="localePath('/contact')"
               >
                 {{ $t('home.services.cta') }}
               </UButton>
@@ -305,20 +296,10 @@ defineOgImageScreenshot({
         <div class="mt-8 flex flex-wrap justify-center gap-3">
           <UButton
             size="xl"
-            trailing-icon="i-heroicons-calendar-days"
+            trailing-icon="i-heroicons-envelope"
             :to="localePath('/contact')"
           >
-            {{ $t('home.hero.scheduleCall') }}
-          </UButton>
-          <UButton
-            size="xl"
-            color="neutral"
-            variant="outline"
-            icon="i-heroicons-wrench-screwdriver"
-            class="bg-white/70 backdrop-blur dark:bg-neutral-900/60"
-            :to="localePath('/contact') + '#request'"
-          >
-            {{ $t('home.hero.requestService') }}
+            {{ $t('contact.cta') }}
           </UButton>
         </div>
       </div>

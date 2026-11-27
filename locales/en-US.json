@@ -68,7 +68,7 @@
         },
         "end": {
             "title": "Got a project in mind?",
-            "subtitle": "Book a call or describe the job, and I will get back to you with next steps."
+            "subtitle": "Write me an email or message me on LinkedIn, and I will get back to you with next steps."
         },
         "github": {
             "title": "Latest from GitHub",
@@ -89,7 +89,7 @@
         "services": {
             "title": "What I can build for you",
             "subtitle": "Pick a starting point — we'll shape the details together.",
-            "cta": "Request this"
+            "cta": "Get in touch"
         },
         "chat": {
             "title": "Ask my site anything",
@@ -106,7 +106,12 @@
     },
     "contact": {
         "title": "Let's talk",
-        "subtitle": "Book a call, request a specific job, or find me here:",
+        "subtitle": "Reach out directly by email or on LinkedIn.",
+        "cta": "Contact me",
+        "emailDesc": "Send me a message directly to my inbox.",
+        "linkedinDesc": "Connect or message me on LinkedIn.",
+        "copyEmail": "Copy email",
+        "copied": "Copied",
         "schedule": {
             "title": "Schedule a call",
             "subtitle": "Pick a slot and tell me what it's about — free 30-minute intro call.",

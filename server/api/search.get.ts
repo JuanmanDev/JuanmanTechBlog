@@ -53,21 +53,21 @@ function buildStaticDocs(locale: string): SearchDoc[] {
   docs.push({
     type: 'contact',
     id: 'contact-en',
-    title: 'Contact & scheduling',
-    subtitle: 'Schedule a call or request a job',
-    content: 'You can schedule a free 30-minute intro call (Google Meet) or request a specific job like a web page, an MCP server or an automation. Email: JuanmaDeveloper+contactjuanmantech@outlook.com. LinkedIn also available.',
+    title: 'Contact',
+    subtitle: 'Email or LinkedIn directly',
+    content: 'You can reach out directly by email (JuanmaDeveloper+contactjuanmantech@outlook.com) or on LinkedIn.',
     url: '/contact',
-    tags: ['contact', 'call', 'email', 'linkedin', 'schedule'],
+    tags: ['contact', 'email', 'linkedin'],
     locale: 'en',
   })
   docs.push({
     type: 'contact',
     id: 'contact-es',
-    title: 'Contacto y agenda',
-    subtitle: 'Reserva una llamada o pide un trabajo',
-    content: 'Puedes reservar una llamada gratuita de 30 minutos (Google Meet) o pedir un trabajo concreto: una web, un servidor MCP o una automatización. Email: JuanmaDeveloper+contactjuanmantech@outlook.com. También LinkedIn.',
+    title: 'Contacto',
+    subtitle: 'Email o LinkedIn directamente',
+    content: 'Puedes escribirme directamente por email (JuanmaDeveloper+contactjuanmantech@outlook.com) o por LinkedIn.',
     url: '/contact',
-    tags: ['contacto', 'llamada', 'email', 'linkedin', 'agenda'],
+    tags: ['contacto', 'email', 'linkedin'],
     locale: 'es',
   })
 

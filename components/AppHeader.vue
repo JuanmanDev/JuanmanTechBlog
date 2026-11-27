@@ -87,10 +87,10 @@ defineOgImageScreenshot()
         <LanguageSwitcher />
         <UButton
           class="hidden lg:inline-flex"
-          trailing-icon="i-heroicons-calendar-days"
+          trailing-icon="i-heroicons-envelope"
           :to="localePath('/contact')"
         >
-          {{ $t('home.hero.scheduleCall') }}
+          {{ $t('contact.cta') }}
         </UButton>
       </div>
 
@@ -126,10 +126,10 @@ defineOgImageScreenshot()
             <UButton
               block
               class="mt-4"
-              trailing-icon="i-heroicons-calendar-days"
+              trailing-icon="i-heroicons-envelope"
               :to="localePath('/contact')"
             >
-              {{ $t('home.hero.scheduleCall') }}
+              {{ $t('contact.cta') }}
             </UButton>
             <LanguageSwitcher class="w-full mt-3" />
           </div>
