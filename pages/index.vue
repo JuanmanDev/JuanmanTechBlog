@@ -60,19 +60,23 @@ const { data: latestPosts } = await useAsyncData(`home-blog-${locale.value}`,
 // ---------------- SEO ----------------
 const description = computed(() =>
   loc.value === 'es'
-    ? 'Juan Manuel Béc — desarrollador web. Portafolio con proyectos reales (aMule Nuxt, Orca Web, MCP), capturas en vivo, agenda de llamadas y asistente IA local.'
-    : 'Juan Manuel Béc — web developer. Portfolio with real projects (aMule Nuxt, Orca Web, MCP), live screenshots, call scheduling and a local AI assistant.',
+    ? 'Juan Manuel Bécares (Juanma), ingeniero senior de frontend, tracking y datos. Portafolio con Nuxt, servidores MCP, integraciones de Home Assistant y automatizaciones.'
+    : 'Juan Manuel Bécares (Juanma), senior frontend, tracking and data engineer. Portfolio of Nuxt apps, MCP servers, Home Assistant integrations and automations.',
 )
 
 useSeoMeta({
-  title: 'Juanman Tech — Web dev, MCP servers & automations',
-  ogTitle: 'Juanman Tech — Web dev, MCP servers & automations',
+  title: () => loc.value === 'es'
+    ? 'Aplicaciones web, servidores MCP y automatizaciones'
+    : 'Web apps, MCP servers and automations',
+  ogTitle: () => loc.value === 'es'
+    ? 'Juanman Tech — aplicaciones web, servidores MCP y automatizaciones'
+    : 'Juanman Tech — web apps, MCP servers and automations',
   description,
   ogDescription: description,
   ogType: 'website',
   ogImage: '/image/projects/amule-nuxt.png',
   twitterCard: 'summary_large_image',
-  keywords: 'web developer, nuxt, vue, mcp server, home assistant, automation, portfolio, Juan Manuel Béc',
+  keywords: 'web developer, nuxt, vue, mcp server, home assistant, automation, portfolio, Juan Manuel Bécares',
 })
 
 // Structured data: Person + ItemList of projects
@@ -83,15 +87,16 @@ useHead({
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Person',
-        name: 'Juan Manuel Béc',
+        name: 'Juan Manuel Bécares',
         alternateName: 'Juanma',
         url: siteConfig.url,
         sameAs: [
           siteConfig.github,
           siteConfig.linkedin,
         ],
-        jobTitle: loc.value === 'es' ? 'Desarrollador web full-stack' : 'Full-stack web developer',
-        knowsAbout: ['Nuxt', 'Vue', 'TypeScript', 'MCP', 'Home Assistant', 'Web performance', 'SEO'],
+        jobTitle: loc.value === 'es' ? 'Ingeniero senior de frontend, tracking y datos' : 'Senior frontend, tracking and data engineer',
+        worksFor: { '@type': 'Organization', name: 'TUI Musement' },
+        knowsAbout: ['Nuxt', 'Vue', 'TypeScript', 'MCP', 'WebMCP', 'Tealium', 'Consent Mode', 'Home Assistant', 'Web performance', 'SEO'],
         email: `mailto:${siteConfig.email}`,
       }),
     },

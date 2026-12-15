@@ -5,8 +5,8 @@ const { locale, t } = useI18n()
 const loc = computed(() => (locale.value === 'es' ? 'es' : 'en'))
 
 useSeoMeta({
-  title: computed(() => (loc.value === 'es' ? 'Contacto — Juanman Tech' : 'Contact — Juanman Tech')),
-  ogTitle: computed(() => (loc.value === 'es' ? 'Contacto — Juanman Tech' : 'Contact — Juanman Tech')),
+  title: computed(() => (loc.value === 'es' ? 'Contacto' : 'Contact')),
+  ogTitle: computed(() => (loc.value === 'es' ? 'Contacto | Juanman Tech' : 'Contact | Juanman Tech')),
   description: computed(() =>
     loc.value === 'es'
       ? 'Contacta directamente por email o LinkedIn.'

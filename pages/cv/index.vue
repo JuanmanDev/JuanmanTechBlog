@@ -210,6 +210,14 @@ import { useI18n } from 'vue-i18n'
 const { locale } = useI18n()
 const localePath = useLocalePath()
 
+useSeoMeta({
+  title: () => locale.value === 'es' ? 'CV de Juan Manuel Bécares' : 'CV of Juan Manuel Bécares',
+  description: () => locale.value === 'es'
+    ? 'Currículum de Juan Manuel Bécares: frontend, tracking y datos en TUI Musement, y proyectos propios en Nuxt, MCP y Home Assistant.'
+    : 'Résumé of Juan Manuel Bécares: frontend, tracking and data at TUI Musement, plus Nuxt, MCP and Home Assistant projects.',
+  ogType: 'profile',
+})
+
 const cv = ref({})
 
 const loadCvData = async (lang) => {

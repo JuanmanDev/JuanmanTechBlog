@@ -58,6 +58,15 @@ import { updateImagePosts } from '~/utils/updateImageSources'
 
 const localePath = useLocalePath();
 const route = useRoute()
+const { locale } = useI18n()
+
+useSeoMeta({
+  title: 'Blog',
+  description: () => locale.value === 'es'
+    ? 'Notas de Juan Manuel Bécares sobre el homelab, Nuxt, Home Assistant y los proyectos.'
+    : 'Notes by Juan Manuel Bécares on the homelab, Nuxt, Home Assistant and the projects.',
+  ogType: 'website',
+})
 
 const { data } = await useAsyncData(
   'blog-post.list', 

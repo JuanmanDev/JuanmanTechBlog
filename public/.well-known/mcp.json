@@ -1,8 +1,24 @@
 {
+  "name": "juanman-tech",
+  "title": "Juanman Tech",
+  "description": "Search Juan Manuel Bécares's portfolio: projects, services and contact. Read-only HTTP MCP. The same read-only tools are also registered in the browser with WebMCP.",
+  "version": "1.0.0",
+  "protocol": "2025-06-18",
+  "transport": {
+    "type": "http",
+    "url": "https://juanman.tech/api/mcp"
+  },
   "mcpServers": {
     "juanman-tech": {
       "type": "http",
       "url": "https://juanman.tech/api/mcp"
     }
-  }
+  },
+  "tools": [
+    "search_site",
+    "list_projects",
+    "list_services",
+    "schedule_call",
+    "request_service"
+  ]
 }

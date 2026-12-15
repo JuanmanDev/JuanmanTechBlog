@@ -8,7 +8,7 @@
  *   - request_service: submit a job request
  *
  * Implements: initialize, tools/list, tools/call (MCP spec 2025-06-18).
- * Manifest at /.well-known/mcp.json (public/mcp.json, served at root).
+ * Manifest at /.well-known/mcp.json.
  */
 import { defineEventHandler, readBody, createError } from 'h3'
 import { projects, services } from '~~/data/projects'
