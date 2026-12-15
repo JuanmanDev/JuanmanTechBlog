@@ -9,6 +9,7 @@ const links = computed(() => [
   { label: t('city.nav'), to: localePath('/city') },
   { label: t('blog'), to: localePath('/blog') },
   { label: t('cv.nav'), to: localePath('/cv') },
+  { label: t('cv.full_profile'), to: localePath('/work') },
   { label: t('contact.title'), to: localePath('/contact') },
 ])
 

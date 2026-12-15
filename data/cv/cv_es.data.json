@@ -1,11 +1,11 @@
 {
     "basics": {
       "name": "Juan Manuel Bécares",
-      "label": "Ingeniero de Software Senior",
+      "label": "Ingeniero senior de frontend, tracking y datos",
       "email": "JuanmaDeveloper@outlook.com",
       "url": "https://juanman.tech/",
       "image": "/image/cv/juanma.png",
-      "summary": "Ingenierio de software apasionado por crear proyectos impactantes. Centrado en frontend, interesado en todo.",
+      "summary": "Ingeniero informático y frontend senior. Llevo el tracking web de punta a punta: la librería compartida de la que depende cada app, el consentimiento y el paso del tag manager a un pipeline de datos medido y verificado.",
       "phone": "+34 679 94 96 54",
       "location": {
         "city": "Salamanca",
@@ -38,22 +38,24 @@
     },
     "work": [
       {
-        "name": "TUI",
-        "position": "Ingeniero de Software Senior",
-        "startDate": "2025-01",
+        "name": "TUI Musement",
+        "position": "Ingeniero senior de frontend, tracking y datos — Data & AI Enablers",
+        "startDate": "2024-12",
         "endDate": null,
-        "summary": "Liderando proyectos de datos frontend, asegurando la integración entre frontends, datalakes y soluciones de IA. Tech stack: Vue, Nuxt, TypeScript, AWS, GitLab CI/CD.",
+        "summary": "Responsable del tracking web de los frontends de TUI Musement: la librería compartida, el banner de cookies y el consentimiento, y la migración de Google Tag Manager a Tealium.",
         "highlights": [
-          "Desarrollo de bibliotecas independientes del framework con compatibilidad entre versiones de Node.js.",
-          "Implementación pipelines de CI/CD de GitLab y uso de AWS (Firehose, Lambda).",
-          "Optimización de flujo de datos y la escalabilidad para soluciones impulsadas por IA como chatbots."
+          "Principal contribuidor de la librería de tracking compartida (578 commits): suscriptor de Tealium, Consent Mode v2 y un arreglo que cerró una fuga de consentimiento GDPR.",
+          "Convertí una migración puntual en un pipeline de 7 etapas con compuertas verificadas por máquina. Affiliate, White Label (5 marcas), el widget y River Cruises están en Tealium en producción.",
+          "Construí un servidor MCP de Tealium con un guarda de guardado y diagnósticos que detectaron fallos de configuración en todas las plataformas.",
+          "Hice que la recogida server-side funcione antes de que la persona responda al banner, y publiqué una reconciliación nocturna en Snowflake entre el tracking interno y Tealium.",
+          "Encontré compras por redirección (PayPal e iDEAL) sin tracking tras un cambio de URL de retorno, y empaqueté los playbooks como skills de IA y guías que otros equipos reutilizan."
         ]
       },
       {
         "name": "TUI",
         "position": "Ingeniero de Software",
         "startDate": "2022-04",
-        "endDate": "2025-01",
+        "endDate": "2024-12",
         "summary": "Desarrollo frontend con Vue/Nuxt, TypeScript y Node.js.",
         "highlights": [
           "Desarrollador de bibliotecas totalmente nativas e integraciones con vue 2-3 y microfrontends.",
@@ -133,8 +135,13 @@
       },
       {
         "name": "Data & AI",
-        "keywords": ["Análisis de Datos", "Snowflake", "Datadog", "Integración de IA", "SQL", "AWS Firehose", "AWS Kinesis", "MongoDB"],
+        "keywords": ["Análisis de Datos", "Snowflake", "Datadog", "Integración de IA", "SQL", "AWS Firehose", "AWS Kinesis", "MongoDB", "MCP", "n8n"],
         "color": "#9C27B0"
+      },
+      {
+        "name": "Tracking y consentimiento",
+        "keywords": ["Tealium iQ", "Tealium EventStream", "Google Tag Manager", "GA4", "Consent Mode v2", "Playwright"],
+        "color": "#E91E63"
       }
     ],
     "languages": [

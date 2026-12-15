@@ -15,7 +15,8 @@
         "present": "Present",
         "note": "To get the latest version of this CV, check:",
         "check_blog": "Check how this CV is created with this blog post",
-        "print_download": "Print / Download PDF"
+        "print_download": "Print / Download PDF",
+        "full_profile": "Full work profile"
     },
     "home": {
         "hero": {

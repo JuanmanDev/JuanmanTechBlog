@@ -2,11 +2,11 @@
   {
     "basics": {
       "name": "Juan Manuel Bécares",
-      "label": "Senior Software Engineer",
+      "label": "Senior frontend, tracking and data engineer",
       "email": "JuanmaDeveloper@outlook.com",
       "url": "https://juanman.tech/",
       "image": "/image/cv/juanma.png",
-      "summary": "Computer scientist passionate about creating impactful projects. Focus on frontend and interested in everything.",
+      "summary": "Computer scientist and senior frontend engineer. I own web tracking end to end: the shared library every app depends on, consent, and the move from a tag manager to a measured, machine-checked data pipeline.",
       "phone": "+34 679 94 96 54",
       "location": {
         "city": "Salamanca",
@@ -39,22 +39,24 @@
     },
     "work": [
       {
-        "name": "TUI",
-        "position": "Senior Software Engineer",
-        "startDate": "2025-01",
+        "name": "TUI Musement",
+        "position": "Senior frontend / tracking & data engineer, Data & AI Enablers",
+        "startDate": "2024-12",
         "endDate": null,
-        "summary": "Leading frontend data projects, ensuring integration between frontends, data lakes, and AI solutions. Tech stack: Vue, Nuxt, TypeScript, AWS, GitLab CI/CD.",
+        "summary": "Own web tracking for TUI Musement's frontends: the shared tracking library, the cookie banner and consent, and the company-wide move from Google Tag Manager to Tealium.",
         "highlights": [
-          "Developed framework-independent libraries and managed Node.js compatibility.",
-          "Implemented GitLab CI/CD pipelines and utilized AWS services (Firehose, Lambda).",
-          "Optimized data flow and scalability for AI-driven solutions like chatbots."
+          "Main contributor to the shared tracking library (578 commits): Tealium subscriber, Consent Mode v2, and a library fix that closed a GDPR consent leak.",
+          "Turned a one-off migration into a 7-stage pipeline with machine-checked promotion gates. Affiliate, White Label (5 partner brands), the widget and River Cruises are live on Tealium in production.",
+          "Built a Tealium MCP server with a save guard and diagnostics that caught config bugs affecting every platform.",
+          "Made server-side collection work before the cookie banner is answered, and published a nightly Snowflake reconciliation of internal tracking against Tealium.",
+          "Found redirect-payment purchases (PayPal and iDEAL) going untracked after a return-URL change, and packaged the playbooks as AI skills and engineering guidelines other teams reuse."
         ]
       },
       {
         "name": "TUI",
         "position": "Software Engineer",
         "startDate": "2022-04",
-        "endDate": "2025-01",
+        "endDate": "2024-12",
         "summary": "Frontend development with Vue/Nuxt, TypeScript, and Node.js.",
         "highlights": [
           "Developed pure native libraries and integrations with Vue 2-3 and microfrontends.",
@@ -134,8 +136,13 @@
       },
       {
         "name": "Data & AI",
-        "keywords": ["Data Analytics", "Snowflake", "Datadog", "AI Integration", "SQL", "AWS Firehose", "AWS Kinesis", "MongoDB"],
+        "keywords": ["Data Analytics", "Snowflake", "Datadog", "AI Integration", "SQL", "AWS Firehose", "AWS Kinesis", "MongoDB", "MCP", "n8n"],
         "color": "#9C27B0"
+      },
+      {
+        "name": "Tracking & consent",
+        "keywords": ["Tealium iQ", "Tealium EventStream", "Google Tag Manager", "GA4", "Consent Mode v2", "Playwright"],
+        "color": "#E91E63"
       }
     ],
     "languages": [
