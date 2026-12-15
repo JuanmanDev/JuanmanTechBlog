@@ -116,13 +116,13 @@ const ctrlBtn = 'inline-flex h-11 w-11 flex-none items-center justify-center rou
 
 <template>
   <section data-scene="blog" class="relative py-14 sm:py-20" :aria-labelledby="headingId">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:max-w-none">
       <div class="grid grid-cols-1 items-center gap-4 lg:grid-cols-12 lg:gap-10">
         <!-- stage: the particles open a book here -->
         <div
           data-scene-anchor
           aria-hidden="true"
-          class="mx-auto aspect-square w-[min(52vw,13rem)] lg:order-2 lg:col-span-5 lg:w-full lg:max-w-[21rem]"
+          class="mx-auto aspect-square w-[min(52vw,13rem)] lg:order-2 lg:col-span-5 lg:w-full lg:max-w-[21rem] xl:ml-auto"
         />
         <header class="min-w-0 lg:order-1 lg:col-span-7">
           <h2 :id="headingId" class="font-display text-3xl font-semibold tracking-tight text-neutral-900 dark:text-white sm:text-4xl">
@@ -179,7 +179,7 @@ const ctrlBtn = 'inline-flex h-11 w-11 flex-none items-center justify-center rou
       <div
         :id="trackId"
         ref="track"
-        class="br-track relative flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain pb-5 pt-2 sm:gap-5 rounded-3xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-neutral-400/70 dark:focus-visible:outline-neutral-500/70"
+        class="br-track h-scroll relative flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain pb-5 pt-2 sm:gap-5 xl:gap-4 rounded-3xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-neutral-400/70 dark:focus-visible:outline-neutral-500/70"
         :class="dragging ? 'cursor-grabbing select-none' : 'pointer-fine:cursor-grab'"
         :data-prev="canPrev"
         :data-next="canNext"
@@ -254,7 +254,7 @@ const ctrlBtn = 'inline-flex h-11 w-11 flex-none items-center justify-center rou
       </div>
 
       <!-- position -->
-      <div class="mx-auto mt-1 flex max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto mt-1 flex max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8 xl:max-w-none">
         <div class="relative h-1 flex-1 overflow-hidden rounded-full bg-neutral-200/80 dark:bg-neutral-800" aria-hidden="true">
           <div class="absolute inset-y-0 left-0 rounded-full bg-neutral-900 transition-[width,transform] duration-200 ease-out motion-reduce:transition-none dark:bg-white" :style="thumbStyle" />
         </div>
@@ -275,19 +275,8 @@ const ctrlBtn = 'inline-flex h-11 w-11 flex-none items-center justify-center rou
   --fade-r: 0px;
 
   padding-inline-start: var(--rail-start);
-  scroll-padding-inline-start: var(--rail-start);
+  scroll-padding-inline: var(--rail-start) var(--fade-size, 2.75rem);
   scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
-}
-
-/* soft edges only where there is more to scroll */
-.br-track[data-prev='true'] {
-  --fade-l: max(2.5rem, var(--rail-start));
-}
-
-.br-track[data-next='true'] {
-  --fade-r: 3rem;
 }
 
 .br-end {
@@ -303,6 +292,13 @@ const ctrlBtn = 'inline-flex h-11 w-11 flex-none items-center justify-center rou
 @media (min-width: 1024px) {
   .br-track {
     --gutter: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .br-track {
+    --gutter: 1.25rem;
+    --rail-start: var(--gutter);
   }
 }
 

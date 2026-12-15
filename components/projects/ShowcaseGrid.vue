@@ -140,7 +140,9 @@ onMounted(() => {
 
     <div
       ref="scroller"
-      class="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-6 -mx-4 px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      class="h-scroll flex gap-6 overflow-x-auto snap-x snap-mandatory pb-6 -mx-4 px-4 xl:gap-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      :data-more-start="canScrollLeft"
+      :data-more-end="canScrollRight"
       @scroll.passive="updateScrollState"
     >
       <article

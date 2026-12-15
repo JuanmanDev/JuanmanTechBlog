@@ -85,11 +85,16 @@ const TECH: Record<string, string[]> = {
   'project:720degiro': ['vue', 'javascript', 'vercel'],
 }
 /** the ring is biggest around the hero heptagon */
-function ringLayout(key: string) {
+function ringLayout(key: string, formation = 0) {
   if (key === 'hero') return { radius: 1.56, size: 0.35 }
   if (key === 'end') return { radius: 1.22, size: 0.16 }
-  // projects: a flatter orbit that stays clear of the chapter header and the panels
-  if (key.startsWith('project:')) return { radius: 1.24, size: 0.27, squash: 0.74 }
+  // projects: the usual orbit, pulled in once the stage fills a wide left band
+  // so the badges stay off the cards
+  if (key.startsWith('project:')) {
+    return formation > 420
+      ? { radius: 1, size: 0.2, squash: 0.74 }
+      : { radius: 1.24, size: 0.27, squash: 0.74 }
+  }
   return { radius: 1.4, size: 0.26 }
 }
 
@@ -193,11 +198,11 @@ onMounted(() => {
           if (document.hidden) return
           cycleIdx = (cycleIdx + 1) % list.length
           api?.setFormation(build(list[cycleIdx]!), activeAnchor)
-          api?.setTech(TECH[list[cycleIdx]!] ?? [], ringLayout(list[cycleIdx]!))
+          api?.setTech(TECH[list[cycleIdx]!] ?? [], ringLayout(list[cycleIdx]!, activeAnchor().size))
         }, 3600)
       }
       const shape = list ? list[cycleIdx]! : key
-      api?.setTech(TECH[shape] ?? [], ringLayout(shape))
+      api?.setTech(TECH[shape] ?? [], ringLayout(shape, anchor().size))
     }
     // same key → only the anchor is refreshed (layout may have moved)
     api?.setFormation(build(list ? list[cycleIdx]! : key), anchor)

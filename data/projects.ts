@@ -98,7 +98,7 @@ export const projects: Project[] = [
       en: 'A better self-hosted web UI for opencode: chat, projects & MCP server management behind Traefik/tinyauth auth. Nuxt 4 + Nuxt UI, shipped as a container.',
       es: 'Una mejor web UI self-hosted para opencode: chat, proyectos y gestión de servidores MCP detrás de Traefik/tinyauth. Nuxt 4 + Nuxt UI, distribuida como contenedor.',
     },
-    path: 'https://github.com/JuanmanDev/opencode-web',
+    path: 'https://juanmandev.github.io/opencode-web/',
     repo: 'https://github.com/JuanmanDev/opencode-web',
     image: '/image/projects/opencode-web.png',
     tags: ['Nuxt 4', 'MCP', 'Traefik', 'Docker'],
