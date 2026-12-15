@@ -81,6 +81,11 @@ v-for="profile in screenProfiles"
             <ul class="list-inside list-disc pl-4 text-xs opacity-75">
               <li v-for="(highlight, hi) in job.highlights" :key="hi">{{ highlight }}</li>
             </ul>
+            <p v-if="!job.endDate" class="print:hidden">
+              <NuxtLink :to="localePath('/work')" class="text-xs font-medium text-(--ui-primary) underline-offset-4 hover:underline">
+                {{ $t('cv.full_profile') }}
+              </NuxtLink>
+            </p>
           </div>
         </article>
       </div>
