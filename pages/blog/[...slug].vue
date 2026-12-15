@@ -69,15 +69,13 @@
     title: post.value?.title,
   });
   
-  useHead({
-    title: post.value?.title,
-    meta: [
-      {
-        hid: 'description',
-        name: 'description',
-        content: post.value?.short,
-      },
-    ],
+  useSeoMeta({
+    title: () => post.value?.title,
+    description: () => post.value?.short,
+    ogTitle: () => post.value?.title,
+    ogDescription: () => post.value?.short,
+    ogType: 'article',
+    twitterCard: 'summary_large_image',
   })
   
   defineOgImageComponent('Pergel', {

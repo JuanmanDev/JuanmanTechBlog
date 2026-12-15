@@ -2,7 +2,7 @@
   "private": true,
   "scripts": {
     "build": "nuxt build",
-    "dev": "nuxt dev --port 3010 --hostname 0.0.0.0",
+    "dev": "nuxt dev --port 3010 --host 0.0.0.0",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
@@ -42,7 +42,9 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.0.14",
+    "@tiptap/y-tiptap": "^3.3.2",
     "better-sqlite3": "^12.6.2",
-    "tailwindcss": "^4.0.14"
+    "tailwindcss": "^4.0.14",
+    "yjs": "^13.6.33"
   }
 }
