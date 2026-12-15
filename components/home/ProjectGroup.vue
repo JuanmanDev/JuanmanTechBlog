@@ -242,7 +242,7 @@ const repoName = computed(() => props.project.repo?.replace(/^https:\/\/github\.
     :style="{ '--pc': color }"
   >
     <!-- chapter header -->
-    <header class="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 sm:px-6 lg:px-8 xl:mx-0 xl:max-w-none xl:px-5 2xl:px-4">
+    <header class="pg-head mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 sm:px-6 lg:px-8 xl:mx-0 xl:max-w-none xl:px-5 2xl:px-4">
       <p class="flex flex-none items-baseline gap-1.5 tabular-nums">
         <span class="pg-num font-display text-4xl font-semibold leading-none sm:text-5xl" aria-hidden="true">{{ pad(number) }}</span>
         <span class="text-sm text-neutral-400 dark:text-neutral-500" aria-hidden="true">/ {{ pad(total) }}</span>
@@ -672,7 +672,9 @@ const repoName = computed(() => props.project.repo?.replace(/^https:\/\/github\.
   }
 }
 
-/* big screens: stage and cards sit on the edges, so the row shows more */
+/* big screens: stage and cards sit on the edges, so the row shows more.
+   A short padding-block keeps chapters from stacking flush. The stage stays
+   absolute, so this gap is independent of how tall the particles are. */
 @media (min-width: 1280px) {
   .pg {
     --gutter: 1.25rem;
@@ -680,6 +682,7 @@ const repoName = computed(() => props.project.repo?.replace(/^https:\/\/github\.
     --start: var(--gutter);
     --stage: clamp(13rem, 18vw, 20rem);
     --lead: calc(var(--start) + var(--stage) + 1rem);
+    padding-block: 1.75rem;
   }
 
   .pg-panel {
@@ -695,10 +698,44 @@ const repoName = computed(() => props.project.repo?.replace(/^https:\/\/github\.
   }
 }
 
+/* very wide: cards start further across, and the particle anchor fills that
+   whole left band. The cloud is round and sized by the smaller side of the
+   anchor, so the band is square: as tall as it is wide. It is centred on the
+   chapter and may spill out of it. The header, cards, and controls keep
+   their own height. Percent of the section, not vw, so the scrollbar is not
+   counted twice. */
 @media (min-width: 1536px) {
   .pg {
-    --gutter: 1rem;
-    --stage: clamp(14rem, 16vw, 18rem);
+    --gutter: 1.5rem;
+    --lead: clamp(28rem, 38%, 70rem);
+    --stage: calc(var(--lead) - var(--start) - 1.75rem);
+    padding-block: 2.25rem;
+  }
+
+  /* the anchor hangs off the chapter, not off the card row */
+  .pg-stagewrap {
+    position: static;
+  }
+
+  .pg-stage {
+    inset-inline-start: var(--start);
+    inset-block-start: 50%;
+    inline-size: var(--stage);
+    /* --stage holds a percentage, and a percentage resolves against a
+       different axis on block-size, so the height would collapse.
+       Derive the block size from the used width instead. */
+    block-size: auto;
+    height: auto;
+    aspect-ratio: 1;
+    max-inline-size: none;
+    max-block-size: none;
+    min-block-size: 0;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .pg-head {
+    padding-inline-start: var(--lead);
   }
 }
 
