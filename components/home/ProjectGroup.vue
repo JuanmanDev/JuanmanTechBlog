@@ -235,14 +235,14 @@ const repoName = computed(() => props.project.repo?.replace(/^https:\/\/github\.
 <template>
   <section
     ref="root"
-    class="pg relative py-10 sm:py-12 lg:flex lg:min-h-[84svh] lg:flex-col lg:justify-center lg:py-10"
+    class="pg relative py-8 sm:py-8 lg:flex lg:min-h-[72svh] lg:flex-col lg:justify-center lg:py-6 xl:min-h-0 xl:py-4"
     data-scene="project"
     :data-scene-id="project.id"
     :aria-labelledby="titleId"
     :style="{ '--pc': color }"
   >
     <!-- chapter header -->
-    <header class="mx-auto flex w-full max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
+    <header class="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 sm:px-6 lg:px-8 xl:mx-0 xl:max-w-none xl:px-5 2xl:px-4">
       <p class="flex flex-none items-baseline gap-1.5 tabular-nums">
         <span class="pg-num font-display text-4xl font-semibold leading-none sm:text-5xl" aria-hidden="true">{{ pad(number) }}</span>
         <span class="text-sm text-neutral-400 dark:text-neutral-500" aria-hidden="true">/ {{ pad(total) }}</span>
@@ -263,6 +263,33 @@ const repoName = computed(() => props.project.repo?.replace(/^https:\/\/github\.
           <template v-if="project.year">{{ project.year }} · </template>{{ project.live ? t('home.projects.liveSite') : t('home.projects.openSource') }}
         </p>
       </div>
+      <!-- desktop: the page (or GitHub, when that is the page) sits with the title, on the left -->
+      <div class="hidden items-center gap-2 lg:flex">
+        <a
+          :href="project.path"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-semibold shadow-md transition-[filter] hover:brightness-110"
+          :class="focusRing"
+          :style="{ backgroundColor: color, color: onColor }"
+        >
+          {{ project.live ? t('home.projects.visit') : t('home.projects.source') }}
+          <UIcon :name="project.live ? 'i-heroicons-arrow-top-right-on-square' : 'i-simple-icons-github'" class="h-4 w-4" aria-hidden="true" />
+          <span class="sr-only">{{ t('home.projects.newTab') }}</span>
+        </a>
+        <a
+          v-if="project.live && project.repo"
+          :href="project.repo"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-medium text-neutral-700 ring-1 ring-neutral-300 transition-colors hover:bg-neutral-100 dark:text-neutral-200 dark:ring-neutral-600 dark:hover:bg-neutral-800"
+          :class="focusRing"
+        >
+          {{ t('home.projects.source') }}
+          <UIcon name="i-simple-icons-github" class="h-4 w-4" aria-hidden="true" />
+          <span class="sr-only">{{ t('home.projects.newTab') }}</span>
+        </a>
+      </div>
     </header>
 
     <div class="pg-stagewrap relative mt-4 lg:mt-6">
@@ -273,7 +300,9 @@ const repoName = computed(() => props.project.repo?.replace(/^https:\/\/github\.
       <div
         ref="track"
         v-reveal="{ distance: 24 }"
-        class="pg-track relative flex snap-x snap-proximity overflow-x-auto overflow-y-hidden overscroll-x-contain pb-4 pt-1 rounded-3xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-neutral-400/70 dark:focus-visible:outline-neutral-500/70"
+        class="pg-track h-scroll relative flex snap-x snap-proximity overflow-x-auto overflow-y-hidden overscroll-x-contain pb-4 pt-1 rounded-3xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-neutral-400/70 dark:focus-visible:outline-neutral-500/70"
+        :data-more-start="canPrev"
+        :data-more-end="canNext"
         :class="dragging ? 'cursor-grabbing select-none' : 'pointer-fine:cursor-grab'"
         role="region"
         aria-roledescription="carousel"
@@ -309,7 +338,7 @@ const repoName = computed(() => props.project.repo?.replace(/^https:\/\/github\.
                   {{ tag }}
                 </li>
               </ul>
-              <div class="flex flex-wrap gap-3 pt-5">
+              <div class="flex flex-wrap gap-3 pt-5 lg:hidden">
                 <a
                   :href="project.path"
                   target="_blank"
@@ -509,7 +538,7 @@ const repoName = computed(() => props.project.repo?.replace(/^https:\/\/github\.
     </div>
 
     <!-- controls: dots, current panel, progress, arrows -->
-    <div class="pg-controls mx-auto flex w-full max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
+    <div class="pg-controls mx-auto flex w-full max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8 xl:mx-0 xl:max-w-none">
       <div class="flex items-center" role="group" :aria-label="t('home.carousel.choose')">
         <button
           v-for="(s, i) in panels"
@@ -563,7 +592,7 @@ const repoName = computed(() => props.project.repo?.replace(/^https:\/\/github\.
 
 .pg-track {
   gap: var(--gap);
-  scroll-padding-inline: var(--lead) var(--gutter);
+  scroll-padding-inline: var(--lead) calc(var(--gutter) + 2.75rem);
   scrollbar-width: none;
 }
 
@@ -616,10 +645,10 @@ const repoName = computed(() => props.project.repo?.replace(/^https:\/\/github\.
     transform: translateY(-50%);
   }
 
-  /* panels dissolve as they pass under the particles */
+  /* cards stay hidden under the particle stage, then fade in at its edge */
   .pg-track {
-    -webkit-mask-image: linear-gradient(to right, transparent 0, transparent calc(var(--start) + var(--stage) * 0.86), #000 var(--lead));
-    mask-image: linear-gradient(to right, transparent 0, transparent calc(var(--start) + var(--stage) * 0.86), #000 var(--lead));
+    --veil-at: calc(var(--start) + var(--stage) * 0.62);
+    --veil-size: max(0px, calc(var(--lead) - var(--veil-at)));
   }
 
   .pg-panel {
@@ -639,7 +668,37 @@ const repoName = computed(() => props.project.repo?.replace(/^https:\/\/github\.
 
   /* controls line up with the panels, not with the stage */
   .pg-controls {
-    padding-inline-start: calc(var(--gutter) + var(--stage) + 2rem);
+    padding-inline-start: var(--lead);
+  }
+}
+
+/* big screens: stage and cards sit on the edges, so the row shows more */
+@media (min-width: 1280px) {
+  .pg {
+    --gutter: 1.25rem;
+    --gap: 1rem;
+    --start: var(--gutter);
+    --stage: clamp(13rem, 18vw, 20rem);
+    --lead: calc(var(--start) + var(--stage) + 1rem);
+  }
+
+  .pg-panel {
+    width: 26rem;
+  }
+
+  .pg-panel[data-size='lg'] {
+    width: 30rem;
+  }
+
+  .pg-panel[data-size='sm'] {
+    width: 22rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .pg {
+    --gutter: 1rem;
+    --stage: clamp(14rem, 16vw, 18rem);
   }
 }
 

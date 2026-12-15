@@ -42,6 +42,72 @@ iframe {
   height: auto;
 }
 
+/*
+ * Edge fades for horizontal scrollers. Lengths are registered so the
+ * scroll timeline can interpolate them. A zero-size band draws nothing,
+ * which is what you get when the strip is not scrolled, or when it fits.
+ */
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.h-scroll {
+  --fade-size: 2.75rem;
+  --fade-start: 0px;
+  --fade-end: 0px;
+  --veil-at: 0px;
+  --veil-size: 0px;
+  --h-scroll-mask:
+    linear-gradient(#000 0 0) no-clip subtract,
+    linear-gradient(#000, #000) 0 0 / var(--veil-at) 100% no-repeat no-clip,
+    linear-gradient(to right, #000, transparent) var(--veil-at) 0 / var(--veil-size) 100% no-repeat no-clip,
+    linear-gradient(to right, #000, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+    linear-gradient(to right, transparent, #000) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+  -webkit-mask: var(--h-scroll-mask);
+  mask: var(--h-scroll-mask);
+  animation: h-scroll-fade-start linear both, h-scroll-fade-end linear both;
+  animation-timeline: scroll(self inline);
+  animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+}
+
+@keyframes h-scroll-fade-start {
+  to {
+    --fade-start: var(--fade-size);
+  }
+}
+
+@keyframes h-scroll-fade-end {
+  from {
+    --fade-end: var(--fade-size);
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .h-scroll[data-more-start='true'],
+  .h-scroll[data-prev='true'] {
+    --fade-start: var(--fade-size);
+  }
+
+  .h-scroll[data-more-end='true'],
+  .h-scroll[data-next='true'] {
+    --fade-end: var(--fade-size);
+  }
+}
+
+@supports not (mask: linear-gradient(#000 0 0) no-clip subtract) {
+  .h-scroll {
+    --h-scroll-mask: linear-gradient(to right, transparent 0, transparent var(--veil-at), #000 calc(var(--veil-at) + var(--veil-size)), #000 calc(var(--veil-at) + var(--veil-size) + var(--fade-start)), #000 calc(100% - var(--fade-end)), transparent 100%);
+  }
+}
+
 @view-transition {
   navigation: auto;
 }

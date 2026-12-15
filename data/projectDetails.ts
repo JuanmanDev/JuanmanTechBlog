@@ -162,4 +162,30 @@ export const projectDetails: Record<string, ProjectDetail> = {
     posts: ['/blog/5'],
     logo: { src: '/logos/720degiro.png' },
   },
+  'aigo-smart': {
+    feature: {
+      en: 'AigoSmart lights, plugs and climate devices in Home Assistant, discovered from the account you already have.',
+      es: 'Luces, enchufes y clima AigoSmart en Home Assistant, descubiertos desde la cuenta que ya tienes.',
+    },
+    highlights: {
+      en: ['Lights with on/off, brightness, colour temperature and colour', 'Plugs, heaters, fans, kettles and sensors on the same integration', 'Sign in with an AigoSmart account and devices are discovered', 'Add a device over Bluetooth through an ESPHome proxy', 'Experimental local LAN control (ALCS) plus a Python CLI'],
+      es: ['Luces con encendido, brillo, temperatura de color y color', 'Enchufes, calefactores, ventiladores, hervidores y sensores en la misma integración', 'Entras con tu cuenta AigoSmart y los dispositivos se descubren', 'Añades un dispositivo por Bluetooth con un proxy ESPHome', 'Control local experimental en la LAN (ALCS) y una CLI en Python'],
+    },
+    runsOn: ['homelab'],
+    services: ['Home Assistant', 'HACS', 'ESPHome'],
+    logo: { src: '/logos/aigo-smart.svg' },
+  },
+  'fc-smart-home-hacs': {
+    feature: {
+      en: 'Unlock an FC SmartHome lock from Home Assistant, Bluetooth first and cloud as fallback.',
+      es: 'Abre una cerradura FC SmartHome desde Home Assistant, primero por Bluetooth y con la nube de respaldo.',
+    },
+    highlights: {
+      en: ['Lock, unlock and hold the latch open from Home Assistant', 'Bluetooth via an ESPHome proxy, with a cloud fallback', 'Battery, door, tamper and motor-error sensors', 'Who unlocked, and how: events, last user and an access log', 'Passcodes, fingerprints, child lock and doorbell detection, plus a CLI'],
+      es: ['Cierra, abre y deja el pestillo abierto desde Home Assistant', 'Bluetooth con un proxy ESPHome y la nube como respaldo', 'Sensores de batería, puerta, manipulación y error de motor', 'Quién abrió y cómo: eventos, último usuario e historial', 'Códigos, huellas, bloqueo infantil y timbre, más una CLI'],
+    },
+    runsOn: ['homelab'],
+    services: ['Home Assistant', 'HACS', 'ESPHome'],
+    logo: { src: '/logos/fc-smart-home.svg' },
+  },
 }

@@ -184,7 +184,7 @@ defineOgImageScreenshot({
 
     <!-- LIVE SITES -->
     <section data-scene="live" class="relative py-20 sm:py-24">
-      <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:px-8 xl:grid-cols-12 xl:gap-x-10">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:px-8 xl:max-w-none xl:grid-cols-12 xl:gap-x-10">
         <header class="xl:sticky xl:top-24 xl:col-span-4 xl:self-start">
           <h2 class="font-display text-3xl font-semibold tracking-tight text-neutral-900 dark:text-white">
             {{ $t('home.live.title') }}
@@ -202,7 +202,7 @@ defineOgImageScreenshot({
 
     <!-- GITHUB ACTIVITY -->
     <section data-scene="github" class="relative py-20 sm:py-24">
-      <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:px-8 xl:grid-cols-12 xl:gap-x-10">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:px-8 xl:max-w-none xl:grid-cols-12 xl:gap-x-10">
         <header class="xl:sticky xl:top-24 xl:order-2 xl:col-span-4 xl:self-start">
           <h2 class="font-display text-3xl font-semibold tracking-tight text-neutral-900 dark:text-white">
             {{ $t('home.github.title') }}
@@ -217,7 +217,7 @@ defineOgImageScreenshot({
 
     <!-- AI CHAT -->
     <section data-scene="chat" class="relative py-20 sm:py-24">
-      <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:px-8 xl:grid-cols-12 xl:gap-x-10">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:px-8 xl:max-w-none xl:grid-cols-12 xl:gap-x-10">
         <header class="xl:sticky xl:top-24 xl:col-span-4 xl:self-start">
           <h2 class="font-display text-3xl font-semibold tracking-tight text-neutral-900 dark:text-white">
             {{ $t('home.chat.title') }}
@@ -237,7 +237,7 @@ defineOgImageScreenshot({
 
     <!-- SERVICES -->
     <section data-scene="services" class="relative py-20 sm:py-24">
-      <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:px-8 xl:grid-cols-12 xl:gap-x-10">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:px-8 xl:max-w-none xl:grid-cols-12 xl:gap-x-10">
         <header class="xl:sticky xl:top-24 xl:order-2 xl:col-span-4 xl:self-start">
           <h2 class="font-display text-3xl font-semibold tracking-tight text-neutral-900 dark:text-white">
             {{ $t('home.services.title') }}

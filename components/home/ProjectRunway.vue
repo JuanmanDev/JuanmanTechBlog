@@ -18,8 +18,9 @@ const endpoint = computed(() => props.screenshotEndpoint ?? '/api/screenshot')
 
 /** curated runway (see the project review: forks and minor tools are left out) */
 const ORDER = [
-  'hotelier-tools', 'amule-nuxt', 'orca-web', 'opencode-web', 'markshield',
-  'hostal-sol-zamora', 'bus-salamanca-web', 'bus-salamanca-alexa', '720degiro',
+  'hotelier-tools', 'hostal-sol-zamora', 'bus-salamanca-web', 'markshield',
+  'aigo-smart', 'fc-smart-home-hacs', 'orca-web', 'opencode-web',
+  'bus-salamanca-alexa', '720degiro', 'amule-nuxt',
 ]
 
 const items = computed(() => ORDER
@@ -64,7 +65,7 @@ const related = computed<Record<string, RelatedPost[]>>(() => Object.fromEntries
 
 <template>
   <div class="relative z-10">
-    <header class="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
+    <header class="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8 xl:max-w-none xl:pt-4">
       <h2 class="font-display text-3xl font-semibold tracking-tight text-neutral-900 dark:text-white sm:text-4xl">
         {{ t('home.projects.title') }}
       </h2>
